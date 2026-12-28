@@ -1,6 +1,6 @@
 """Bilingual Chatterbox inference, script tags, and audio assembly."""
 from __future__ import annotations
-import os, re, shutil, subprocess, sys, tempfile, threading
+import os, re, shutil, subprocess, sys, tempfile, threading, gc
 from dataclasses import dataclass
 from pathlib import Path
 from math import gcd
@@ -78,6 +78,11 @@ def _load_model(language):
     from huggingface_hub import snapshot_download
     with _LOCK:
         if language in _MODEL_CACHE: return _MODEL_CACHE[language]
+        # Keep only one large model on the GPU; bilingual alternation may reload cached weights.
+        if _MODEL_CACHE:
+            _MODEL_CACHE.clear()
+            gc.collect()
+            if torch.cuda.is_available(): torch.cuda.empty_cache()
         device = _device()
         if language == "bn":
             _ensure_toolkit()
