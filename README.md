@@ -38,7 +38,7 @@ The GitHub Actions deploy workflow creates a public Gradio Space on ZeroGPU auto
 - `HF_TOKEN`: a Hugging Face write token authorized to upload files to the Space.
 - `HF_SPACE_ID`: exact Space ID, for example `your-hf-username/bangla-english-doc-voice-studio`.
 
-The workflow uploads the application files whenever code is pushed to main. The Space must exist first. GitHub Pages is deployed from the `docs/` directory by the Pages workflow; enable Pages with GitHub Actions as the build source in repository Settings if GitHub has not enabled it automatically.
+The workflow creates the Space if needed, requests ZeroGPU, and uploads the application files whenever code is pushed to main. The Hugging Face account must be eligible for ZeroGPU. GitHub Pages is deployed from the `docs/` directory by the Pages workflow; enable Pages with GitHub Actions as the build source in repository Settings if GitHub has not enabled it automatically.
 
 ## Free-tier reality
 
