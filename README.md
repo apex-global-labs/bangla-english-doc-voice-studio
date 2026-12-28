@@ -4,7 +4,11 @@ emoji: 🎙️
 colorFrom: slate
 colorTo: amber
 sdk: gradio
+sdk_version: 5.50.0
 app_file: app.py
+python_version: "3.10"
+startup_duration_timeout: 30m
+short_description: Bangla and English documentary voiceover studio
 pinned: false
 ---
 
@@ -29,7 +33,7 @@ This repository has two deployment paths:
 1. Hugging Face Spaces (Gradio + ZeroGPU when available).
 2. GitHub Pages control portal with a Google Colab fallback notebook.
 
-Create a Gradio Space named `bangla-english-doc-voice-studio` under an account or organization you control. Then add these GitHub Actions repository secrets:
+The GitHub Actions deploy workflow creates a public Gradio Space on ZeroGPU automatically (if your Hugging Face account is eligible) and uploads the app. Add these GitHub Actions repository secrets:
 
 - `HF_TOKEN`: a Hugging Face write token authorized to upload files to the Space.
 - `HF_SPACE_ID`: exact Space ID, for example `your-hf-username/bangla-english-doc-voice-studio`.
