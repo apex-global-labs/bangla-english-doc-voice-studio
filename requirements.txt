@@ -1,10 +1,7 @@
-gradio>=5.20,<6
-spaces>=0.1
 torch
 torchaudio
 torchvision
 chatterbox-tts==0.1.2
-huggingface_hub>=0.28
 safetensors
 soundfile>=0.13
 numpy
