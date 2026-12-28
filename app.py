@@ -1,13 +1,16 @@
 """Gradio bilingual documentary voiceover studio."""
 import os
+
+# Import ZeroGPU before Gradio, torch, or any model modules.
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
 import gradio as gr
 from engine import synthesize_documentary
 
-try:
-    import spaces
-    GPU = spaces.GPU(duration=120) if not os.getenv("STUDIO_COLAB") else (lambda fn: fn)
-except Exception:
-    GPU = lambda fn: fn
+GPU = spaces.GPU(duration=120) if spaces is not None and not os.getenv("STUDIO_COLAB") else (lambda fn: fn)
 
 @GPU
 def generate(script, normal, sad, excited, serious, language, exaggeration, cfg, progress=gr.Progress()):
@@ -50,4 +53,4 @@ with gr.Blocks(theme=gr.themes.Soft(primary_hue="amber",secondary_hue="slate",ne
     gr.Markdown("---\nFree-tier quotas, GPU availability, model download time and runtime limits depend on Hugging Face / Google Colab. Review model and dataset licenses before commercial use. AI-generated audio does not guarantee YouTube monetization approval.")
 
 if __name__=="__main__":
-    demo.queue(max_size=4).launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")))
+    demo.queue(max_size=4).launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")),mcp_server=True)
