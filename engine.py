@@ -75,6 +75,7 @@ def _device():
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 def _load_model(language):
+    import torch
     from huggingface_hub import snapshot_download
     with _LOCK:
         if language in _MODEL_CACHE: return _MODEL_CACHE[language]
